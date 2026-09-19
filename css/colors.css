@@ -1,0 +1,158 @@
+/* maker-design-system / src/tokens/colors.css 의 사본입니다.
+
+   원본     https://github.com/Ranixxd/maker-design-system
+   커밋     5fe30eb
+   가져온 날 2026-09-19
+
+   **이 파일을 직접 고치지 마세요.** 여기서 고치면 배경화면 메이커와 값이
+   갈립니다. 색을 바꾸거나 토큰을 더할 일이 있으면 MDS를 고치고 여기로
+   다시 가져옵니다. 가져올 때 위 "커밋"도 새 해시로 바꿉니다.
+
+   왜 사본인가 — phase4는 빌드 단계가 없는 정적 사이트라 npm으로 받을 수가
+   없습니다. jsDelivr로 직접 링크하는 길도 재봤지만, 브랜치 주소는 CDN이
+   12시간, 브라우저가 7일까지 들고 있어서 사람마다 다른 색을 보게 됩니다
+   (2026-09-10에 응답 헤더로 확인). 일관성을 위해 하는 일과 반대라 접었습니다.
+
+   지금 갈렸는지 보려면:
+     git -C ../maker-design-system show 5fe30eb:src/tokens/colors.css | diff - tokens/colors.css
+*/
+
+:root {
+  /* ── Primitive: Black & alpha ── */
+  --color-black:            #000000;
+  --color-black-alpha-80:   rgba(0, 0, 0, 0.80);
+  --color-black-alpha-60:   rgba(0, 0, 0, 0.60);
+  --color-black-alpha-40:   rgba(0, 0, 0, 0.40);
+  --color-black-alpha-20:   rgba(0, 0, 0, 0.20);
+  --color-black-alpha-12:   rgba(0, 0, 0, 0.12);
+  --color-black-alpha-08:   rgba(0, 0, 0, 0.08);
+  --color-black-alpha-04:   rgba(0, 0, 0, 0.04);
+
+  /* ── Primitive: White & alpha ── */
+  --color-white:            #ffffff;
+  --color-white-alpha-80:   rgba(255, 255, 255, 0.80);
+  --color-white-alpha-60:   rgba(255, 255, 255, 0.60);
+  --color-white-alpha-40:   rgba(255, 255, 255, 0.40);
+  --color-white-alpha-20:   rgba(255, 255, 255, 0.20);
+  --color-white-alpha-12:   rgba(255, 255, 255, 0.12);
+  --color-white-alpha-08:   rgba(255, 255, 255, 0.08);
+  --color-white-alpha-04:   rgba(255, 255, 255, 0.04);
+
+  /* ── Primitive: Gray scale ──
+     2026-09-10에 값을 다듬었다. 파랑과 달리 **통째로 갈지 않았다.**
+     앞의 것도 이미 완전 중성(R=G=B)이라 색감 차이가 없었고, 다른 것은
+     단계가 놓인 자리뿐이었다. 번호를 밀면 테두리와 글자가 한 칸씩 옅어져서
+     값만 당겼다 — 제일 많이 움직인 것이 9다.
+
+     받은 스케일에 ~#999 자리가 없다(#757575 다음이 바로 #b3b3b3).
+     400은 그래서 그대로 두었다. 테두리 강조가 걸려 있는 자리다. */
+  --color-gray-900: #111111;
+  --color-gray-800: #1e1e1e;
+  --color-gray-700: #383838;
+  --color-gray-600: #444444;
+  --color-gray-500: #757575;
+  --color-gray-400: #999999;   /* 받은 스케일에 없는 자리 — 그대로 둔다 */
+  --color-gray-300: #b3b3b3;
+  --color-gray-200: #d9d9d9;
+  --color-gray-150: #e6e6e6;
+  --color-gray-100: #f5f5f5;
+  --color-gray-50:  #fafafa;   /* 100보다 반 단계 밝게 이었다 */
+
+  /* ── Primitive: Sky ──
+     2026-09-10에 통째로 갈았다. 앞의 것은 빌려온 스케일이었고, 이것이 우리 파랑이다.
+
+     50과 150은 원본 스케일에 없어서 이었다. 원본의 가장 어두운 한 단계(#0d193f)는
+     받을 자리가 없어 버렸다 — 900까지만 쓰기 때문이다.
+     쓰이는 단계는 100·500·600·700 넷이고, 그 넷은 원본 값 그대로다. */
+  --color-sky-900: #093077;
+  --color-sky-800: #034ac1;
+  --color-sky-700: #0768cf;
+  --color-sky-600: #007be5;
+  --color-sky-500: #0d99ff;
+  --color-sky-400: #80caff;
+  --color-sky-300: #bde3ff;
+  --color-sky-200: #e5f4ff;
+  --color-sky-150: #ecf7ff;   /* 100과 200 사이를 이었다 */
+  --color-sky-100: #f2f9ff;
+  --color-sky-50:  #f8fcff;   /* 100보다 반 단계 밝게 이었다 */
+
+  /* ── Primitive: Red ──
+     2026-09-10에 통째로 갈았다. 파랑과 같은 방식으로 번호를 1:1로 맞췄다.
+     앞의 것보다 주황 쪽으로 기울어 있다 — 600이 #dc2626에서 #dc3412로 간다.
+
+     50과 150은 원본 스케일에 없어서 이었다. 가장 어두운 한 단계(#660e0b)는
+     받을 자리가 없어 버렸다 — 900까지만 쓰기 때문이다. */
+  --color-red-900: #771208;
+  --color-red-800: #9f1f18;
+  --color-red-700: #bd2915;
+  --color-red-600: #dc3412;
+  --color-red-500: #f24822;
+  --color-red-400: #ffafa3;
+  --color-red-300: #ffc7c2;
+  --color-red-200: #ffe2e0;
+  --color-red-150: #ffeceb;   /* 100과 200 사이를 이었다 */
+  --color-red-100: #fff5f5;
+  --color-red-50:  #fffafa;   /* 100보다 반 단계 밝게 이었다 */
+
+  /* ── Semantic: Background ── */
+  --color-bg-default:   var(--color-white);
+  --color-bg-secondary: var(--color-gray-50);
+  --color-bg-tertiary:  var(--color-gray-100);
+  --color-bg-hover:     var(--color-black-alpha-04);
+  --color-bg-pressed:   var(--color-black-alpha-08);
+  --color-bg-accent:        var(--color-sky-500);
+  /* 파랑 스케일을 갈면서 100이 거의 흰색이 됐다(#f2f9ff). 고른 것·활성인 것을
+     알리는 배경이라 안 보이면 뜻이 없어서 200으로 옮겼다. 새 200(#e5f4ff)이
+     옛 100(#e0f2fe)과 사실상 같아 보이는 것은 그대로다 (2026-09-10) */
+  --color-bg-accent-subtle: var(--color-sky-200);
+  --color-bg-overlay:   var(--color-black-alpha-60);
+  --color-bg-overlay-blur: rgba(255, 255, 255, 0.88);
+  --color-bg-inverse:   var(--color-gray-900);
+  --color-bg-critical:          var(--color-red-600);
+  /* 파랑에서 accent-subtle을 100→200으로 옮긴 것과 같은 이유다. 빨강도 밝은 쪽이
+     한 칸씩 더 밝아져 150이 거의 흰색(#ffeceb)이 됐다. 새 200(#ffe2e0)이 옛
+     150(#fee2e2)과 사실상 같아서, 오류 안내 상자는 지금 보이는 그대로다 (2026-09-10) */
+  --color-bg-critical-subtle:   var(--color-red-200);
+
+  /* ── Semantic: Text ── */
+  /* gray-900(#111)은 순검정에 가까워 긴 글에서 눈이 빨리 지친다.
+     한 단계 눅인 gray-800을 기본 글자색으로 둔다 (2026-09-06) */
+  --color-text-default:   var(--color-gray-800);
+  --color-text-secondary: var(--color-gray-500);
+  --color-text-tertiary:  var(--color-gray-300);
+  --color-text-accent:    var(--color-sky-600);
+  --color-text-onaccent:  var(--color-white);
+  --color-text-oninverse: var(--color-white);
+  --color-text-link:      var(--color-sky-700);
+  --color-text-critical:     var(--color-red-600);
+  --color-text-oncritical:   var(--color-white);
+
+  /* ── Semantic: Border ── */
+  /* 구분선은 세 단계다. subtle은 "여기서 나뉜다"만 알리고 물러나는 선이라
+     배경과 거의 붙어 있다 — 한 화면에 줄이 여럿일 때 default를 쓰면
+     선이 내용보다 먼저 눈에 들어온다 (2026-09-10) */
+  --color-border-subtle:  var(--color-gray-100);
+  --color-border-default: var(--color-gray-200);
+  --color-border-strong:  var(--color-gray-400);
+  /* 선은 글자보다 대비 기준이 낮지만(3:1), sky-500은 흰 배경에서 2.77이라
+     그마저 못 넘는다. 한 단계 진한 sky-600(4.09)을 참조한다 (2026-09-10) */
+  --color-border-accent:  var(--color-sky-600);
+  /* bg·text·icon에는 critical이 있는데 border만 비어 있었다.
+     어느 칸이 문제인지 테두리로 말해야 하는 자리가 있다 (2026-09-10) */
+  --color-border-critical: var(--color-red-600);
+
+  /* ── Semantic: Icon ── */
+  /* 기본 아이콘은 글자 기본색(gray-800)보다 한 톤 옅다(2026-09-19, gray-900에서 내렸다).
+     글자보다 진하면 아이콘이 내용보다 먼저 눈에 들어와 자아가 강해 보였다 */
+  --color-icon-default:   var(--color-gray-700);
+  --color-icon-secondary: var(--color-gray-500);
+  --color-icon-accent:    var(--color-sky-500);
+  --color-icon-onaccent:  var(--color-white);
+  --color-icon-oninverse: var(--color-white);
+  --color-icon-critical:  var(--color-red-600);
+
+  /* ── Blur ──
+     --color-bg-overlay-blur와 짝이다. 색이 아니라 backdrop-filter 값이지만,
+     늘 그 토큰과 함께 쓰여서 따로 파일을 만들지 않고 여기 둔다. */
+  --blur-overlay: 24px;
+}

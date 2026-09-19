@@ -1,0 +1,23 @@
+/* maker-design-system / src/tokens/radius.css 의 사본입니다.
+
+   원본     https://github.com/Ranixxd/maker-design-system
+   커밋     3d4fd63
+   가져온 날 2026-09-14
+
+   **이 파일을 직접 고치지 마세요.** 여기서 고치면 배경화면 메이커와 값이 갈립니다.
+   단계를 바꾸거나 더할 일이 있으면 MDS를 고치고 여기로 다시 가져옵니다.
+   가져올 때 위 "커밋"도 새 해시로 바꿉니다. 왜 사본인가는 tokens/colors.css 머리에 있습니다.
+
+   지금 갈렸는지 보려면:
+     git -C ../maker-design-system show 3d4fd63:src/tokens/radius.css | diff - tokens/radius.css
+*/
+
+:root {
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+  --radius-2xl: 24px;   /* 96px 이상 큰 정사각 아이콘. 앱 아이콘처럼 보이는 자리 (2026-09-14) */
+  --radius-full: 9999px;
+}

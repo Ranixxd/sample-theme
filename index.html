@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>틱톡 속 그 테마</title>
+<!-- 검색에 걸리지 않게 한다. 테마 메이커 메뉴에서 들어오는 자리라 검색 유입이
+     필요 없고, 팬 창작물이라 굳이 널리 퍼뜨릴 이유도 없다.
+     테마 메이커(theme-maker.co.kr)에서 떼어 낸 것도 같은 이유다(2026-09-20).
+     그 사이트의 서치 콘솔·애드센스에 이 페이지가 안 걸리게 하려고 도메인을 갈랐다.
+     그래서 분석 도구(GA·클래리티·앰플리튜드)와 광고를 싣지 않는다 -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
+<!-- 디자인 시스템(maker-design-system) 토큰 사본. 테마 메이커 phase4/tokens/에서 가져왔다 -->
+<link rel="stylesheet" href="css/colors.css">
+<link rel="stylesheet" href="css/radius.css">
+<link rel="stylesheet" href="css/spacing.css">
+<style>
+/* ── 바탕. 테마 메이커의 문서 페이지(content.css)에서 이 페이지가 쓰던 것만 옮겼다 ── */
+*{box-sizing:border-box}
+body{/* text-body-md */
+  margin:0;background:var(--color-bg-default);color:var(--color-text-default);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%;
+}
+/* 위 헤더가 없어져 윗여백을 64px에서 40px로 줄였다 */
+.wrap{max-width:720px;margin:0 auto;padding:var(--spacing-10) var(--spacing-5) 96px}
+a{color:inherit}
+h1{/* text-heading-md */font-size:24px;line-height:1.3;font-weight:600;margin:0 0 var(--spacing-2);letter-spacing:-.01em}
+p{margin:0 0 var(--spacing-4)}
+strong{font-weight:600}
+
+/* 테마 메이커로 돌아가는 길. 메뉴에서 넘어온 사람이 되돌아갈 곳이다 */
+.home{/* text-label-sm */display:inline-block;margin-bottom:var(--spacing-6);
+  font-size:13px;font-weight:500;line-height:1;color:var(--color-text-secondary);text-decoration:none}
+@media(hover:hover){.home:hover{color:var(--color-text-default)}}
+
+/* ── 적용 절차 ── */
+.apply-shot{display:block;width:100%;max-width:346px;height:auto;
+  margin:var(--spacing-2) 0 2px;border-radius:var(--radius-sm)}
+.apply-note{/* text-body-sm */margin:var(--spacing-3) 0 0;font-size:13px;color:var(--color-text-secondary);line-height:1.5;
+  word-break:keep-all}
+.apply-steps ol{/* text-body-sm */margin:0;padding-left:var(--spacing-5);
+  font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.apply-steps li{word-break:keep-all}
+.apply-steps li + li{margin-top:var(--spacing-3)}
+.apply-steps ul{margin:var(--spacing-2) 0 0;padding-left:var(--spacing-4)}
+.apply-steps ul li + li{margin-top:2px}
+
+/* ── 이 페이지 ── */
+/* 한 줄에 썸네일과 파일 둘. 네이버 블로그는 아래로만 쌓을 수 있어서 한 테마가
+   화면을 다 먹었는데, 여기서는 옆으로 둘 수 있어 아홉 개가 한눈에 들어온다 */
+.tt-list{list-style:none;margin:var(--spacing-6) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--spacing-3)}
+.tt-item{display:flex;align-items:center;gap:var(--spacing-4);padding:var(--spacing-3);
+  border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);background:var(--color-bg-default)}
+/* display:flex를 준 요소는 hidden 속성이 안 먹는다 — 검색으로 걸러낼 때 쓴다 */
+.tt-item[hidden]{display:none}
+.tt-body{flex:1;min-width:0}
+.tt-name{/* text-heading-xs */font-size:15px;font-weight:600;line-height:1.3;margin:0 0 var(--spacing-2);
+  word-break:keep-all}
+/* 한줄평. 이름 아래에 붙인다. 이름의 아래 여백(8px)을 4px 끌어올려 이름과 한 덩어리로 보이게 한다 */
+.tt-note{/* text-body-sm */margin:-4px 0 var(--spacing-2);font-size:13px;line-height:1.5;color:var(--color-text-secondary);overflow-wrap:anywhere}
+.tt-files{display:flex;gap:var(--spacing-2);flex-wrap:wrap}
+.tt-file{/* text-label-sm */display:inline-flex;align-items:center;gap:var(--spacing-2);
+  padding:var(--spacing-2) var(--spacing-3);border:1px solid var(--color-border-default);border-radius:var(--radius-sm);
+  background:transparent;color:var(--color-text-default);text-decoration:none;
+  font-size:13px;font-weight:500;line-height:1}
+.tt-file .tt-os{color:var(--color-text-secondary);font-weight:500}
+@media(hover:hover){.tt-file:hover{border-color:var(--color-border-strong)}}
+/* 제목 아래 소개. 문장으로 늘어놓기보다 두 줄로 못 박는 편이 읽힌다 */
+.tt-intro{/* text-body-md */margin:var(--spacing-3) 0 0;font-size:15px;color:var(--color-text-secondary);line-height:1.5}
+.tt-intro p{margin:0}
+.tt-intro p + p{margin-top:var(--spacing-2)}
+
+/* 적용법 토글 — 완료 화면(style.css의 .done-toggle)을 그대로 옮겼다.
+   이 페이지는 style.css를 싣지 않아 클래스를 물려받을 수 없어서 베껴 둔다.
+   ★ 완료 화면 쪽을 고치면 여기도 함께 고쳐야 한다.
+
+   기본 마커를 감추고 삼각형을 직접 그리는 이유 — 브라우저마다 크기와 색이
+   달라서, 그대로 두면 이 화면에서만 유독 큰 검은 삼각형이 뜬다 */
+/* 완료 화면은 가운데였지만 여기선 왼쪽에 붙인다. 그쪽은 버튼 아래 곁말이라
+   가운데가 맞았고, 여기는 제목·소개와 같은 줄에서 시작하는 글이다 */
+.tt-help{margin:var(--spacing-5) 0 0}
+.tt-help > summary{/* text-label-sm */
+  display:flex;align-items:center;gap:var(--spacing-2);
+  font-size:13px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;
+  list-style:none;user-select:none;
+}
+.tt-help > summary::-webkit-details-marker{display:none}
+.tt-help > summary::before{
+  content:"";flex:none;
+  border-left:5px solid currentColor;
+  border-top:4px solid transparent;
+  border-bottom:4px solid transparent;
+  transition:transform .15s ease;
+}
+.tt-help[open] > summary::before{transform:rotate(90deg)}
+@media (hover:hover){ .tt-help > summary:hover{color:var(--color-text-default)} }
+.tt-help > summary:focus-visible{outline:2px solid var(--color-border-default);outline-offset:3px;border-radius:var(--radius-xs)}
+
+/* 완료 화면은 300px로 묶었지만 여기선 컨테이너를 채운다. 그쪽은 가운데 정렬된
+   좁은 곁말이었고, 여기는 페이지 본문이라 줄이 짧으면 오히려 겉돈다 */
+/* 목록 자체는 .apply-steps가 맡는다(아래 "적용 절차") — 여기는 껍데기만 */
+.tt-help-body{margin-top:var(--spacing-3)}
+
+@media(max-width:420px){
+  .tt-item{gap:var(--spacing-3);padding:var(--spacing-3)}
+  .tt-file{/* text-label-sm */padding:var(--spacing-2) var(--spacing-3);font-size:13px;font-weight:500;}
+}
+
+/* 검색 — 이름 기준 부분 일치, 실시간(입력할 때마다 걸러진다) */
+.tt-search{/* text-body-md */width:100%;margin-top:var(--spacing-5);padding:var(--spacing-3) var(--spacing-4);
+  border:1px solid var(--color-border-default);border-radius:var(--radius-md);background:var(--color-bg-default);
+  color:var(--color-text-default);font-size:15px;line-height:1.5;font-family:inherit;}
+.tt-search::placeholder{color:var(--color-text-secondary)}
+.tt-search:focus{outline:2px solid var(--color-border-default);outline-offset:1px}
+.tt-empty{/* text-body-md */margin:var(--spacing-5) 0 0;font-size:15px;line-height:1.5;color:var(--color-text-secondary);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="home" href="https://theme-maker.co.kr/">카톡테마 메이커로 가기</a>
+
+<h1>틱톡 속 그 테마</h1>
+<!-- 저작권이 있는 이미지로 만든 테마라 2주만 공유한다(2026-09-18). 법적인 성격의 안내라
+     합니다체를 쓴다(docs/ux-writing.md "합니다체를 쓰는 곳"). "2주"는 봇이 지우는 기간과
+     같아야 한다: scripts/expire.js 의 기간 -->
+<div class="tt-intro">
+  <p>주인장이 덕심으로 만든 테마입니다.<br>원하는 분이 많아 공유하며, <strong>올린 지 2주가 지난 테마는 내려갑니다.</strong></p>
+  <p>내려간 테마는 재공유하기 힘든 점 양해 부탁드립니다.<br>개인적으로 제작해주세요. 제작이 어렵다면 템플릿을 활용해주세요.</p>
+</div>
+
+<!-- 적용 절차. 테마 메이커의 완료 화면(_includes/apply-steps.html)에서 옮겨 왔다(2026-09-20).
+     사이트가 갈라져 이제 따로 고친다. 그쪽이 바뀌어도 여기는 저절로 안 바뀐다 -->
+<details class="tt-help">
+  <summary>아이폰(ktheme) 테마 적용 방법</summary>
+  <div class="tt-help-body">
+    <div class="apply-steps">
+      <ol>
+        <li>테마를 다운로드해요.
+          <img class="apply-shot" src="guide/ios-guide-1.png" alt="사이트에서 테마 파일을 내려받는 화면" width="346" height="311" loading="lazy" decoding="async">
+        </li>
+        <li>테마를 카톡의 내 채팅방으로 보내요.
+          <img class="apply-shot" src="guide/ios-guide-2.png" alt="받은 파일을 카카오톡 나에게 보내는 화면" width="346" height="311" loading="lazy" decoding="async">
+        </li>
+        <li>채팅방에 보내진 파일을 눌러 테마를 적용해요.
+          <img class="apply-shot" src="guide/ios-guide-3.png" alt="채팅방의 파일을 눌러 테마 적용하기를 고르는 화면" width="346" height="311" loading="lazy" decoding="async">
+        </li>
+      </ol>
+      <p class="apply-note">*테마를 다운한 뒤에 파일을 찾을 수 없다면, 휴대폰의 파일 어플을 살펴보세요.</p>
+    </div>
+  </div>
+</details>
+<details class="tt-help">
+  <summary>갤럭시(apk) 테마 적용 방법</summary>
+  <div class="tt-help-body">
+    <div class="apply-steps">
+      <ol>
+        <li>테마를 다운로드해요.
+          <img class="apply-shot" src="guide/aos-guide-1.png" alt="사이트에서 테마 파일을 내려받는 화면" width="346" height="304" loading="lazy" decoding="async">
+        </li>
+        <li>무시하고 설치를 진행해요.
+          <img class="apply-shot" src="guide/aos-guide-2.png" alt="출처를 알 수 없는 앱 설치 안내에서 무시하고 설치를 고르는 화면" width="346" height="304" loading="lazy" decoding="async">
+          <ul>
+            <li>안전한 앱이니 설치해주세요. 걱정된다면 구경만 부탁드려요.</li>
+            <li>보안 확인 앱 전송창이 뜬다면, <b>알 수 없는 앱 항상 전송</b>을 눌러주세요.</li>
+            <li>앱 검사 권장창이 뜬다면, <b>세부 정보 더 보기 &gt; 검사 없이 설치</b>를 눌러주세요.</li>
+          </ul>
+        </li>
+        <li>테마를 적용해요.
+          <img class="apply-shot" src="guide/aos-guide-3.png" alt="설치된 테마에서 테마 적용하기를 누르는 화면" width="346" height="304" loading="lazy" decoding="async">
+        </li>
+      </ol>
+      <p class="apply-note">*테마를 다운한 뒤에 파일을 찾을 수 없다면, 휴대폰의 내 파일 어플 &gt; 설치 파일을 살펴보세요.</p>
+    </div>
+  </div>
+</details>
+
+<!-- 이름 기준 부분 일치, 실시간 검색. 목록이 길어 이름은 아는데 스크롤로
+     찾기 번거로운 사람을 위한 것이라 제목 검색만으로 충분하다 -->
+<input type="search" class="tt-search" id="ttSearch" placeholder="테마 이름 검색" autocomplete="off">
+<p class="tt-empty" id="ttEmpty" hidden>찾는 테마가 없어요</p>
+
+<!-- 순서는 처음 올린 것이 위다. 블로그에서 그렇게 쌓아왔기 때문에, 여기서
+     기준을 바꾸면 찾던 자리에 없어 헤매게 된다.
+
+     ★ 새 항목은 이 목록의 **맨 위**에 붙인다. 올린 차례의 역순, 곧 최신순이다
+     (2026-09-15에 정하고 09-16에 적용했다).
+
+     그 전에는 맨 아래에 쌓았다. 받아간 사람이 기억하는 자리가 매번 한 칸씩
+     밀리는 것을 피하려던 것인데, 목록이 길어지자 새로 올린 것이 화면 밖으로
+     나가는 쪽이 더 컸다. 이름 검색이 있어 자리로 찾을 일도 줄었다.
+     정렬을 다시 바꾸려면 이 주석과 .claude/skills/sample-theme/ship.js를 함께 고친다 -->
+<!-- ★ 파일은 이 레포에 둔다. 2026-09-09에 Ranixxd/theme-maker-files로 옮겼다가
+     같은 날 되돌렸다 — 갤럭시에서 apk가 "파일이 존재하지 않음"으로 안 받아졌다.
+     도메인이 갈리면 download 속성이 무시되고, 그러면 apk는 안드로이드 다운로드
+     매니저를 타는데 거기서 깨졌다. ktheme(octet-stream)은 멀쩡했다.
+     옮기지 말 것 — docs/system-logic.md 11절에 경위가 있다 -->
+<ul class="tt-list">
+  <li class="tt-item" data-uploaded="2026-09-18">
+    <div class="tt-body">
+      <p class="tt-name">44교시 생존수업_소한</p>
+      <div class="tt-files">
+        <a class="tt-file" href="files/44교시 생존수업_소한.ktheme" download>ktheme <span class="tt-os">아이폰</span></a>
+        <a class="tt-file" href="files/44교시 생존수업_소한.apk" download>apk <span class="tt-os">갤럭시</span></a>
+      </div>
+    </div>
+  </li>
+<li class="tt-item" data-uploaded="2026-09-16">
+    <div class="tt-body">
+      <p class="tt-name">물아일체 은석</p>
+      <p class="tt-note">흘러간다아아아 ( ´￢`) ᶻ 𝘇 𐰁 ‧₊˚⋅</p>
+      <div class="tt-files">
+        <a class="tt-file" href="files/물아일체 은석.ktheme" download>ktheme <span class="tt-os">아이폰</span></a>
+        <a class="tt-file" href="files/물아일체 은석.apk" download>apk <span class="tt-os">갤럭시</span></a>
+      </div>
+    </div>
+  </li><li class="tt-item" data-uploaded="2026-09-15">
+    <div class="tt-body">
+      <p class="tt-name">44교시 생존수업_마이볼</p>
+      <p class="tt-note">삐이이익!!!! 💥</p>
+      <div class="tt-files">
+        <a class="tt-file" href="files/44교시 생존수업_마이볼.ktheme" download>ktheme <span class="tt-os">아이폰</span></a>
+        <a class="tt-file" href="files/44교시 생존수업_마이볼.apk" download>apk <span class="tt-os">갤럭시</span></a>
+      </div>
+    </div>
+  </li>
+<li class="tt-item" data-uploaded="2026-09-14">
+    <div class="tt-body">
+      <p class="tt-name">스키즈 승민 심플</p>
+      <p class="tt-note">가나디 승민이 왔어요 ૮ • ·̫ • ა</p>
+      <div class="tt-files">
+        <a class="tt-file" href="files/스키즈 승민 심플.ktheme" download>ktheme <span class="tt-os">아이폰</span></a>
+        <a class="tt-file" href="files/스키즈 승민 심플.apk" download>apk <span class="tt-os">갤럭시</span></a>
+      </div>
+    </div>
+  </li>
+<li class="tt-item" data-uploaded="2026-09-12">
+    <div class="tt-body">
+      <p class="tt-name">최애 원희</p>
+      <p class="tt-note">우리 모두의 아이도루 원희 ˚‧｡♥｡‧˚</p>
+      <div class="tt-files">
+        <a class="tt-file" href="files/최애 원희.ktheme" download>ktheme <span class="tt-os">아이폰</span></a>
+        <a class="tt-file" href="files/최애 원희.apk" download>apk <span class="tt-os">갤럭시</span></a>
+      </div>
+    </div>
+  </li>
+<li class="tt-item" data-uploaded="2026-09-11">
+    <div class="tt-body">
+      <p class="tt-name">서있어요 에이나</p>
+      <p class="tt-note">앓!!! 북치기 닭볶음탕</p>
+      <div class="tt-files">
+        <a class="tt-file" href="files/서있어요 에이나.ktheme" download>ktheme <span class="tt-os">아이폰</span></a>
+        <a class="tt-file" href="files/서있어요 에이나.apk" download>apk <span class="tt-os">갤럭시</span></a>
+      </div>
+    </div>
+  </li>
+<li class="tt-item" data-uploaded="2026-09-10">
+    <div class="tt-body">
+      <p class="tt-name">애햄 경민</p>
+      <p class="tt-note">애햄 경미니🐹</p>
+      <div class="tt-files">
+        <a class="tt-file" href="files/애햄 경민.ktheme" download>ktheme <span class="tt-os">아이폰</span></a>
+        <a class="tt-file" href="files/애햄 경민.apk" download>apk <span class="tt-os">갤럭시</span></a>
+      </div>
+    </div>
+  </li>
+<li class="tt-item" data-uploaded="2026-09-09">
+    <div class="tt-body">
+      <p class="tt-name">44교시 생존수업</p>
+      <p class="tt-note">소한이 삼촌이 생존자라고!? •̄_•̄</p>
+      <div class="tt-files">
+        <a class="tt-file" href="files/44교시 생존수업.ktheme" download>ktheme <span class="tt-os">아이폰</span></a>
+        <a class="tt-file" href="files/44교시 생존수업.apk" download>apk <span class="tt-os">갤럭시</span></a>
+      </div>
+    </div>
+  </li>
+<li class="tt-item" data-uploaded="2026-09-08">
+    <div class="tt-body">
+      <p class="tt-name">햎지훈</p>
+      <p class="tt-note">지훈이 왔어예 🪼⋆.ೃ࿔*:･</p>
+      <div class="tt-files">
+        <a class="tt-file" href="files/햎지훈.ktheme" download>ktheme <span class="tt-os">아이폰</span></a>
+        <a class="tt-file" href="files/햎지훈.apk" download>apk <span class="tt-os">갤럭시</span></a>
+      </div>
+    </div>
+  </li>
+</ul>
+
+</div>
+<script>
+/* 이름 기준 부분 일치, 실시간 검색. 한글은 완성되지 않은 자모 상태로도
+   그대로 비교한다 — 조합 중(IME composing)에도 눈에 바로 걸러져야
+   "실시간"이라는 말에 맞다 */
+(function(){
+  var input = document.getElementById('ttSearch');
+  var empty = document.getElementById('ttEmpty');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.tt-item'));
+  if (!input || !items.length) return;
+
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function(li){
+      var name = li.querySelector('.tt-name').textContent.toLowerCase();
+      var match = !q || name.indexOf(q) !== -1;
+      li.hidden = !match;
+      if (match) shown++;
+    });
+    empty.hidden = shown > 0;
+  });
+})();
+</script>
+</body>
+</html>

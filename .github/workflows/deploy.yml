@@ -1,0 +1,76 @@
+# 틱톡 속 그 테마: 사이트에 올리고, 매일 올린 지 14일 지난 칸과 파일을 지운다.
+#
+# push(새 테마를 올렸을 때)와 매일 00:10(한국 시각) 두 번 깬다.
+# 매일 깰 때는 지운 것이 있을 때만 다시 올린다. 없으면 여기서 끝난다.
+#
+# 지우는 봇과 배포를 한 작업에 둔 이유: 기본 토큰으로 한 push는 다른 워크플로를 깨우지
+# 않는다(깃허브 규칙). 따로 두면 지운 테마가 다음 push 전까지 사이트에 남는다.
+
+name: 배포
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "10 15 * * *"      # 매일 00:10 한국 시각 (UTC 15:10). 깃허브 사정으로 늦게 돌 수 있다
+  workflow_dispatch:
+
+permissions:
+  contents: write               # 지운 것을 커밋·push
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 2주 지난 테마 찾아 지우기
+        id: expire
+        run: node scripts/expire.js
+
+      - name: 지운 것 커밋하고 내기
+        if: steps.expire.outputs.removed != ''
+        env:
+          REMOVED: ${{ steps.expire.outputs.removed }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- files index.html
+          printf '2주 지난 테마를 내린다\n\n%s\n\n올린 지 14일이 지나 칸과 파일을 지웠다. 매일 도는 워크플로가 했다.\n' "$REMOVED" > /tmp/msg.txt
+          git commit -q -F /tmp/msg.txt
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then echo "냈다"; exit 0; fi
+            echo "push가 거절됐다. 원격을 받아 다시 얹는다 ($i)"
+            git pull -q --rebase origin main || { echo "다시 얹다가 겹쳤다. 멈춘다"; exit 1; }
+          done
+          echo "세 번 다 못 냈다"; exit 1
+
+      # 사이트에 나가는 것만 추린다. scripts/·.github/는 안 나간다
+      - name: 올릴 것 추리기
+        if: github.event_name != 'schedule' || steps.expire.outputs.removed != ''
+        run: |
+          mkdir _site
+          mkdir -p files              # 테마가 다 내려가면 빈 폴더라 git에 없다
+          cp -r index.html css guide files _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.expire.outputs.removed != ''
+        with:
+          path: _site
+
+      - uses: actions/deploy-pages@v4
+        id: pages
+        if: github.event_name != 'schedule' || steps.expire.outputs.removed != ''
