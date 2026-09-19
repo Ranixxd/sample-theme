@@ -66,6 +66,13 @@ jobs:
           mkdir -p files              # 테마가 다 내려가면 빈 폴더라 git에 없다
           cp -r index.html css guide files _site/
 
+      # 소스에 주석을 쓰지 않는 것이 규칙이고, 이것은 안전망이다. 개발자 도구로 누구나 보기 때문이다
+      - name: 주석 걷기
+        if: github.event_name != 'schedule' || steps.expire.outputs.removed != ''
+        run: |
+          npm install --prefix "$RUNNER_TEMP/strip" acorn@8.18.0 --no-audit --no-fund --silent
+          NODE_PATH="$RUNNER_TEMP/strip/node_modules" node scripts/strip-comments.js _site
+
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'schedule' || steps.expire.outputs.removed != ''
         with:
