@@ -1,0 +1,3 @@
+# 테마 파일은 바이너리다. 줄바꿈을 건드리면 apk가 깨진다
+files/** binary
+*.png binary
