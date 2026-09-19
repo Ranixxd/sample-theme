@@ -1,20 +1,5 @@
-/* maker-design-system / src/tokens/spacing.css 의 사본입니다.
-
-   원본     https://github.com/Ranixxd/maker-design-system
-   커밋     3d4fd63
-   가져온 날 2026-09-15
-
-   **이 파일을 직접 고치지 마세요.** 여기서 고치면 배경화면 메이커와 값이 갈립니다.
-   단계를 바꾸거나 더할 일이 있으면 MDS를 고치고 여기로 다시 가져옵니다.
-   가져올 때 위 "커밋"도 새 해시로 바꿉니다. 왜 사본인가는 tokens/colors.css 머리에 있습니다.
-
-   지금 갈렸는지 보려면:
-     git -C ../maker-design-system show 3d4fd63:src/tokens/spacing.css | diff - tokens/spacing.css
-*/
-
 :root {
-  /* ── Primitive: 4px base grid ── */
-  --spacing-1:  4px;
+    --spacing-1:  4px;
   --spacing-2:  8px;
   --spacing-3:  12px;
   --spacing-4:  16px;
@@ -25,14 +10,12 @@
   --spacing-12: 48px;
   --spacing-16: 64px;
 
-  /* ── Semantic: Global layout padding ── */
-  --global-padding-t: 16px;
+    --global-padding-t: 16px;
   --global-padding-b: 24px;
   --global-padding-l: 20px;
   --global-padding-r: 20px;
 
-  /* ── Semantic: Gap scales ── */
-  --section-gap:   32px;
+    --section-gap:   32px;
   --component-gap: 16px;
   --item-gap:       8px;
 }
