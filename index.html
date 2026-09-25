@@ -22,10 +22,10 @@ h1{font-size:24px;line-height:1.3;font-weight:600;margin:0 0 var(--spacing-2);le
 p{margin:0 0 var(--spacing-4)}
 strong{font-weight:600}
 
-.apply-shot{display:block;width:100%;max-width:346px;height:auto;
-  margin:var(--spacing-2) 0 2px;border-radius:var(--radius-sm)}
-.apply-note{margin:var(--spacing-3) 0 0;font-size:13px;color:var(--color-text-secondary);line-height:1.5;
-  word-break:keep-all}
+.apply-shot{display:block;width:100%;height:auto;box-sizing:border-box;
+  margin:var(--spacing-2) 0 2px;border:1px solid var(--color-border-strong);border-radius:var(--radius-2xl)}
+.apply-callout{margin:var(--spacing-2) 0 0;padding:var(--spacing-3) var(--spacing-4);font-size:13px;line-height:1.5;
+  color:var(--color-text-secondary);background:var(--color-bg-secondary);border-radius:var(--radius-md);word-break:keep-all}
 .apply-steps ol{margin:0;padding-left:var(--spacing-5);
   font-size:13px;color:var(--color-text-secondary);line-height:1.5}
 .apply-steps li{word-break:keep-all}
@@ -99,17 +99,24 @@ strong{font-weight:600}
   <div class="tt-help-body">
     <div class="apply-steps">
       <ol>
-        <li>테마를 다운로드해요.
-          <img class="apply-shot" src="guide/ios-guide-1.png" alt="사이트에서 테마 파일을 내려받는 화면" width="346" height="311" loading="lazy" decoding="async">
+        <li>목록에서 <b>ktheme 아이폰</b>을 눌러요.</li>
+        <li>테마를 다운로드(크롬은 저장)해요.
+          <img class="apply-shot" src="guide/ios-guide-step2.png" alt="테마 파일을 다운로드하겠습니까 창에서 다운로드를 누르는 화면" width="900" height="333" loading="lazy" decoding="async">
         </li>
-        <li>테마를 카톡의 내 채팅방으로 보내요.
-          <img class="apply-shot" src="guide/ios-guide-2.png" alt="받은 파일을 카카오톡 나에게 보내는 화면" width="346" height="311" loading="lazy" decoding="async">
+        <li>다운로드 항목에서 테마 파일을 눌러 열어요.
+          <img class="apply-shot" src="guide/ios-guide-step3.png" alt="다운로드 항목에서 테마 파일을 누르는 화면" width="900" height="507" loading="lazy" decoding="async">
+          <p class="apply-callout">다운로드 항목 보는 법: 하단 주소바 ↓ 아이콘 누르기</p>
         </li>
-        <li>채팅방에 보내진 파일을 눌러 테마를 적용해요.
-          <img class="apply-shot" src="guide/ios-guide-3.png" alt="채팅방의 파일을 눌러 테마 적용하기를 고르는 화면" width="346" height="311" loading="lazy" decoding="async">
+        <li>공유하기 버튼을 눌러요.
+          <img class="apply-shot" src="guide/ios-guide-step4.png" alt="파일 화면 아래의 공유하기 버튼을 누르는 화면" width="900" height="256" loading="lazy" decoding="async">
+        </li>
+        <li>카톡 내 채팅방으로 전송해요.
+          <img class="apply-shot" src="guide/ios-guide-step5.png" alt="공유 목록에서 카카오톡 내 채팅방을 고르는 화면" width="900" height="715" loading="lazy" decoding="async">
+        </li>
+        <li>내 채팅방에서 테마 파일을 열고 적용해요.
+          <img class="apply-shot" src="guide/ios-guide-step6.png" alt="테마 파일을 열어 테마 적용하기를 누르는 화면" width="900" height="803" loading="lazy" decoding="async">
         </li>
       </ol>
-      <p class="apply-note">*테마를 다운한 뒤에 파일을 찾을 수 없다면, 휴대폰의 파일 어플을 살펴보세요.</p>
     </div>
   </div>
 </details>
@@ -118,22 +125,26 @@ strong{font-weight:600}
   <div class="tt-help-body">
     <div class="apply-steps">
       <ol>
-        <li>테마를 다운로드해요.
-          <img class="apply-shot" src="guide/aos-guide-1.png" alt="사이트에서 테마 파일을 내려받는 화면" width="346" height="304" loading="lazy" decoding="async">
+        <li>목록에서 <b>apk 갤럭시</b>를 눌러요.</li>
+        <li>무시하고 다운로드해요.
+          <img class="apply-shot" src="guide/aos-guide-step2.png" alt="이 사이트에서 다운로드하시겠습니까 창에서 다운로드를 누르는 화면" width="900" height="551" loading="lazy" decoding="async">
+          <p class="apply-callout">안전한 앱이니 괜찮아요. 불안하면 구경만 해주세요.</p>
         </li>
-        <li>무시하고 설치를 진행해요.
-          <img class="apply-shot" src="guide/aos-guide-2.png" alt="출처를 알 수 없는 앱 설치 안내에서 무시하고 설치를 고르는 화면" width="346" height="304" loading="lazy" decoding="async">
-          <ul>
-            <li>안전한 앱이니 설치해주세요. 걱정된다면 구경만 부탁드려요.</li>
-            <li>보안 확인 앱 전송창이 뜬다면, <b>알 수 없는 앱 항상 전송</b>을 눌러주세요.</li>
-            <li>앱 검사 권장창이 뜬다면, <b>세부 정보 더 보기 &gt; 검사 없이 설치</b>를 눌러주세요.</li>
-          </ul>
+        <li>다운로드 파일을 열어요.
+          <img class="apply-shot" src="guide/aos-guide-step3.png" alt="다운로드 완료 알림에서 열기를 누르는 화면" width="900" height="233" loading="lazy" decoding="async">
+        </li>
+        <li>한번 더, 무시하고 설치를 진행해요.
+          <img class="apply-shot" src="guide/aos-guide-step4.png" alt="출처를 알 수 없는 앱 설치 창에서 무시하고 설치를 누르는 화면" width="900" height="487" loading="lazy" decoding="async">
+          <p class="apply-callout">Family Link 관련은 부모님께 허락을 구해보세요.</p>
+        </li>
+        <li>앱 검사 권장됨 창이 뜨면 → 세부정보 더보기 → 검사 없이 설치해요.
+          <img class="apply-shot" src="guide/aos-guide-step5.png" alt="앱 검사 권장됨 창에서 세부정보 더보기를 누르는 화면" width="900" height="1202" loading="lazy" decoding="async">
+          <p class="apply-callout">보안 확인 앱 전송창이 뜬다면, 알 수 없는 앱 항상 전송을 눌러요.</p>
         </li>
         <li>테마를 적용해요.
-          <img class="apply-shot" src="guide/aos-guide-3.png" alt="설치된 테마에서 테마 적용하기를 누르는 화면" width="346" height="304" loading="lazy" decoding="async">
+          <img class="apply-shot" src="guide/aos-guide-step6.png" alt="설치된 테마 앱에서 테마 적용하기를 누르는 화면" width="900" height="1202" loading="lazy" decoding="async">
         </li>
       </ol>
-      <p class="apply-note">*테마를 다운한 뒤에 파일을 찾을 수 없다면, 휴대폰의 내 파일 어플 &gt; 설치 파일을 살펴보세요.</p>
     </div>
   </div>
 </details>
