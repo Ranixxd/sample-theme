@@ -71,6 +71,10 @@ strong{font-weight:600}
 
 .tt-help-body{margin-top:var(--spacing-3)}
 .tt-help-body > p{margin:0;font-size:13px;line-height:1.5;color:var(--color-text-secondary);word-break:keep-all}
+.tt-help-body > p + p{margin-top:var(--spacing-3)}
+.tt-help-body > .tt-help-case{font-weight:500;line-height:1;color:var(--color-text-default)}
+.tt-help-body > p + .tt-help-case{margin-top:var(--spacing-4)}
+.tt-help-body > .tt-help-case + p{margin-top:var(--spacing-2)}
 
 @media(max-width:420px){
   .tt-item{gap:var(--spacing-3);padding:var(--spacing-3)}
@@ -152,6 +156,17 @@ strong{font-weight:600}
   <summary>패밀리 링크 관련 안내가 뜰 때</summary>
   <div class="tt-help-body">
     <p>부모님께서 막아두신 경우일 수 있어요. 부모님께 허락을 구해보세요.</p>
+  </div>
+</details>
+<details class="tt-help">
+  <summary>다운로드 창이 안 떠요</summary>
+  <div class="tt-help-body">
+    <p class="tt-help-case">첫 번째</p>
+    <p>아이폰은 휴대폰의 📁파일 어플 → 사파리/크롬/네이버 폴더 안을 살펴봐주세요.</p>
+    <p>갤럭시는 휴대폰의 📁내 파일 어플 → 설치 파일을 살펴봐주세요.</p>
+    <p class="tt-help-case">두 번째</p>
+    <p>카카오톡, 틱톡 등의 앱에서 사이트를 열었다면 다운로드 창이 뜨지 않을 수 있어요.</p>
+    <p>이 링크를 복사해서 크롬, 사파리, 네이버 같은 앱에서 열어주세요.</p>
   </div>
 </details>
 
