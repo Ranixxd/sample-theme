@@ -184,7 +184,14 @@ strong{font-weight:600}
   var input = document.getElementById('ttSearch');
   var empty = document.getElementById('ttEmpty');
   var items = Array.prototype.slice.call(document.querySelectorAll('.tt-item'));
-  if (!input || !items.length) return;
+  if (!input) return;
+  // 2주가 지나 봇이 칸을 다 지우면 빈 목록만 남으므로, 검색창 대신 내려갔다는 안내를 띄운다
+  if (!items.length) {
+    input.style.display = 'none';
+    empty.textContent = '공유된 테마가 모두 내려갔어요.';
+    empty.hidden = false;
+    return;
+  }
 
   input.addEventListener('input', function(){
     var q = input.value.trim().toLowerCase();
