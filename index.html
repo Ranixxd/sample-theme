@@ -22,17 +22,6 @@ h1{font-size:24px;line-height:1.3;font-weight:600;margin:0 0 var(--spacing-2);le
 p{margin:0 0 var(--spacing-4)}
 strong{font-weight:600}
 
-.apply-shot{display:block;width:100%;height:auto;box-sizing:border-box;
-  margin:var(--spacing-2) 0 2px;border:1px solid var(--color-border-strong);border-radius:var(--radius-2xl)}
-.apply-callout{margin:var(--spacing-2) 0 0;padding:var(--spacing-3) var(--spacing-4);font-size:13px;line-height:1.5;
-  color:var(--color-text-secondary);background:var(--color-bg-secondary);border-radius:var(--radius-md);word-break:keep-all}
-.apply-steps ol{margin:0;padding-left:var(--spacing-5);
-  font-size:13px;color:var(--color-text-secondary);line-height:1.5}
-.apply-steps li{word-break:keep-all}
-.apply-steps li + li{margin-top:var(--spacing-3)}
-.apply-steps ul{margin:var(--spacing-2) 0 0;padding-left:var(--spacing-4)}
-.apply-steps ul li + li{margin-top:2px}
-
 .tt-list{list-style:none;margin:var(--spacing-6) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--spacing-3)}
 .tt-item{display:flex;align-items:center;gap:var(--spacing-4);padding:var(--spacing-3);
   border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);background:var(--color-bg-default)}
@@ -52,30 +41,6 @@ strong{font-weight:600}
 .tt-intro p{margin:0}
 .tt-intro p + p{margin-top:var(--spacing-2)}
 .tt-intro .tt-warn{color:var(--color-text-critical)}
-
-.tt-help{margin:var(--spacing-5) 0 0}
-.tt-help > summary{  display:flex;align-items:center;gap:var(--spacing-2);
-  font-size:13px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;
-  list-style:none;user-select:none;
-}
-.tt-help > summary::-webkit-details-marker{display:none}
-.tt-help > summary::before{
-  content:"";flex:none;
-  border-left:5px solid currentColor;
-  border-top:4px solid transparent;
-  border-bottom:4px solid transparent;
-  transition:transform .15s ease;
-}
-.tt-help[open] > summary::before{transform:rotate(90deg)}
-@media (hover:hover){ .tt-help > summary:hover{color:var(--color-text-default)} }
-.tt-help > summary:focus-visible{outline:2px solid var(--color-border-default);outline-offset:3px;border-radius:var(--radius-xs)}
-
-.tt-help-body{margin-top:var(--spacing-3)}
-.tt-help-body > p{margin:0;font-size:13px;line-height:1.5;color:var(--color-text-secondary);word-break:keep-all}
-.tt-help-body > p + p{margin-top:var(--spacing-3)}
-.tt-help-body > .tt-help-case{font-weight:500;line-height:1;color:var(--color-text-default)}
-.tt-help-body > p + .tt-help-case{margin-top:var(--spacing-4)}
-.tt-help-body > .tt-help-case + p{margin-top:var(--spacing-2)}
 
 @media(max-width:420px){
   .tt-item{gap:var(--spacing-3);padding:var(--spacing-3)}
@@ -98,79 +63,6 @@ strong{font-weight:600}
   <p>주인장이 덕심으로 만든 테마입니다.<br>원하는 분이 많아 공유하며<br><strong class="tt-warn">올린 지 2주가 지난 테마는 내려갑니다.<br>없는 테마는 내려간 테마입니다.</strong></p>
   <p>내려간 테마는 재공유하고 있지 않습니다.<br>개인적으로 테마를 제작해주세요.</p>
 </div>
-
-<details class="tt-help">
-  <summary>아이폰(ktheme) 테마 적용 방법</summary>
-  <div class="tt-help-body">
-    <div class="apply-steps">
-      <ol>
-        <li>목록에서 <b>ktheme 아이폰</b>을 눌러요.</li>
-        <li>테마를 다운로드(저장)해요.
-          <img class="apply-shot" src="guide/ios-guide-step2.png" alt="테마 파일을 다운로드하겠습니까 창에서 다운로드를 누르는 화면" width="900" height="333" loading="lazy" decoding="async">
-        </li>
-        <li>다운로드 항목에서 테마 파일을 눌러 열어요.
-          <img class="apply-shot" src="guide/ios-guide-step3.png" alt="다운로드 항목에서 테마 파일을 누르는 화면" width="900" height="507" loading="lazy" decoding="async">
-          <p class="apply-callout">다운로드 항목 보는 법: 하단 주소바 ↓ 아이콘 누르기</p>
-        </li>
-        <li>공유하기 버튼을 눌러요.
-          <img class="apply-shot" src="guide/ios-guide-step4.png" alt="파일 화면 아래의 공유하기 버튼을 누르는 화면" width="900" height="256" loading="lazy" decoding="async">
-        </li>
-        <li>카톡 내 채팅방으로 전송해요.
-          <img class="apply-shot" src="guide/ios-guide-step5.png" alt="공유 목록에서 카카오톡 내 채팅방을 고르는 화면" width="900" height="715" loading="lazy" decoding="async">
-        </li>
-        <li>내 채팅방에서 테마 파일을 열고 적용해요.
-          <img class="apply-shot" src="guide/ios-guide-step6.png" alt="테마 파일을 열어 테마 적용하기를 누르는 화면" width="900" height="803" loading="lazy" decoding="async">
-        </li>
-      </ol>
-    </div>
-  </div>
-</details>
-<details class="tt-help">
-  <summary>갤럭시(apk) 테마 적용 방법</summary>
-  <div class="tt-help-body">
-    <div class="apply-steps">
-      <ol>
-        <li>목록에서 <b>apk 갤럭시</b>를 눌러요.</li>
-        <li>무시하고 다운로드해요.
-          <img class="apply-shot" src="guide/aos-guide-step2.png" alt="이 사이트에서 다운로드하시겠습니까 창에서 다운로드를 누르는 화면" width="900" height="551" loading="lazy" decoding="async">
-          <p class="apply-callout">안전한 앱이니 괜찮아요. 불안하면 구경만 해주세요.</p>
-        </li>
-        <li>다운로드 파일을 열어요.
-          <img class="apply-shot" src="guide/aos-guide-step3.png" alt="다운로드 완료 알림에서 열기를 누르는 화면" width="900" height="233" loading="lazy" decoding="async">
-        </li>
-        <li>한번 더, 무시하고 설치를 진행해요.
-          <img class="apply-shot" src="guide/aos-guide-step4.png" alt="출처를 알 수 없는 앱 설치 창에서 무시하고 설치를 누르는 화면" width="900" height="487" loading="lazy" decoding="async">
-          <p class="apply-callout">Family Link 및 허용되지 않은 작업 안내창이 뜰 때:<br>부모님 휴대폰 → Family Link 앱 접속 → 자녀 계정 선택 → 제일 하단 '로그인 된 기기' 항목 선택 → 자녀 기기 선택 → '알 수 없는 출처의 앱' 다운로드 허용</p>
-        </li>
-        <li>앱 검사 권장됨 창이 뜨면 → 세부정보 더보기 → 검사 없이 설치해요.
-          <img class="apply-shot" src="guide/aos-guide-step5.png" alt="앱 검사 권장됨 창에서 세부정보 더보기를 누르는 화면" width="900" height="1202" loading="lazy" decoding="async">
-          <p class="apply-callout">보안 확인 앱 전송창이 뜬다면, 알 수 없는 앱 항상 전송을 눌러요.</p>
-        </li>
-        <li>테마를 적용해요.
-          <img class="apply-shot" src="guide/aos-guide-step6.png" alt="설치된 테마 앱에서 테마 적용하기를 누르는 화면" width="900" height="1202" loading="lazy" decoding="async">
-        </li>
-      </ol>
-    </div>
-  </div>
-</details>
-<details class="tt-help">
-  <summary>패밀리 링크 관련 안내가 뜰 때</summary>
-  <div class="tt-help-body">
-    <p>부모님의 허락이 필요해요.</p>
-    <p>부모님 휴대폰 → Family Link 앱 접속 → 자녀 계정 선택 → 제일 하단 '로그인 된 기기' 항목 선택 → 자녀 기기 선택 → '알 수 없는 출처의 앱' 다운로드 허용을 해주세요.</p>
-  </div>
-</details>
-<details class="tt-help">
-  <summary>다운로드 창이 안 떠요</summary>
-  <div class="tt-help-body">
-    <p class="tt-help-case">첫 번째</p>
-    <p>아이폰은 휴대폰의 📁파일 어플 → 사파리/크롬/네이버 폴더 안을 살펴봐주세요.</p>
-    <p>갤럭시는 휴대폰의 📁내 파일 어플 → 설치 파일을 살펴봐주세요.</p>
-    <p class="tt-help-case">두 번째</p>
-    <p>카카오톡, 틱톡 등의 앱에서 사이트를 열었다면 다운로드 창이 뜨지 않을 수 있어요.</p>
-    <p>이 링크를 복사해서 크롬, 사파리, 네이버 같은 앱에서 열어주세요.</p>
-  </div>
-</details>
 
 <input type="search" class="tt-search" id="ttSearch" placeholder="테마 이름 검색" autocomplete="off">
 <p class="tt-empty" id="ttEmpty" hidden>찾는 테마가 없어요</p>
